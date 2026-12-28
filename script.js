@@ -1,0 +1,5 @@
+document.getElementById('year').textContent=new Date().getFullYear();
+const menu=document.querySelector('.menu'),links=document.querySelector('.links');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();const msg=['Hello Step On Marketing!','Name: '+val('name'),'Phone: '+val('phone'),'Interested in: '+(val('service')||'Not specified'),'Project details: '+(val('message')||'Not provided')].join('\n');window.open('https://wa.me/923710604080?text='+encodeURIComponent(msg),'_blank','noopener')});
